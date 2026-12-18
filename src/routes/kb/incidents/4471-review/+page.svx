@@ -1,0 +1,110 @@
+---
+layout: runbook
+title: '#4471 reviewed · two date bugs, not one'
+owner: maho with OpenCode
+status: reviewed
+reviewed: 2026-12-18
+signature: 'maho · OpenCode / GPT-6.1 Sol · S01E03'
+---
+
+<script>
+  import IncidentReview from '#lib/kb/IncidentReview.svelte';
+  import QueueTimeline from '#lib/kb/QueueTimeline.svelte';
+  import DedupeExplorer from '#lib/kb/DedupeExplorer.svelte';
+  import Callout from '#lib/kb/Callout.svelte';
+  import RenderStamp from '#lib/kb/RenderStamp.svelte';
+</script>
+
+<Callout>
+The original ticket's “one issue, one fix” conclusion is wrong. Keep two engineering
+tickets: the shared month-first parser and booking-v3's misleading date-format hint.
+Fixing the parser does not fix the form hint.
+</Callout>
+
+This review uses the desk's export dated **2026-10-04**, not a live production feed.
+The original [incident page](/kb/incidents/4471) is retained as a historical claim;
+its recent review date does not make its explanation correct. The data-backed views below
+take precedence over that prose. Counts describe this snapshot, not reports received later.
+
+## What the evidence shows
+
+<IncidentReview />
+
+## Two different failure paths
+
+### Parser: shared parsing ignores the tenant's date order
+
+For a day-first tenant, the shared parser interprets `07/04/2026` as July 4 instead
+of April 7. The supplied model assigns this cause to app and email reports, plus
+booking-v2 form reports. The tenant directory, not browser language, determines date order.
+Reproduce with `harbour.dental` (`en-GB`, booking-v2) through the app.
+
+**Expected:** parse according to the tenant's explicit input contract and preserve the
+intended calendar day through the invite. Regression tests must cover unambiguous and
+ambiguous dates, day-first locales, and a month-first control. Invalid dates must be
+rejected rather than silently normalized. Do not call the fix shipped until verified.
+
+### Hint: booking-v3 instructs month-first input, then reads it day-first
+
+`DATE_HINT['booking-v3']` is `MM/DD/YYYY`. For `alder.physio` (`de-DE`), the form
+still interprets a date day-first. To request August 6, following the hint yields
+`08/06/2026`, which the form reads as June 8. The supplied model assigns the hint
+cause specifically to booking-v3 **form** reports from day-first tenants.
+
+**Expected:** the visible hint and actual form interpretation agree for each tenant.
+Test `alder.physio`, `copper.studio`, and `pale.harbour`; confirm booking-v2 and
+month-first controls still agree with their own contracts. Keep this regression suite
+separate from the shared-parser tests because the fixes are independent.
+
+## Timeline: arrivals versus filing
+
+<QueueTimeline ticket={4471} />
+
+Use `receivedAt` to understand when users encountered trouble. Use `mergedAt` to
+understand desk actions. The chart's July merge spike must not erase the earlier
+arrival history or conceal reports that continued afterward. A queued fix has not
+resolved the affected bookings.
+
+## Triage now: establish a cause before merging
+
+The old [subject-only rule](/kb/decisions/0001-dedupe-by-subject) is an accepted
+decision from 2024. Its text is history, not a file to rewrite silently.
+The [replacement decision](/kb/decisions/0002-dedupe-by-cause) records the new rule,
+and the [current triage page](/kb/triage/dedupe) gives the operational steps.
+
+1. Deduplicate export rows by report ID. Read the report body and preserve it.
+2. Look up the tenant's configured locale and booking-form version; identify the channel.
+3. For these date reports, use `causeOf` and the tenant directory to identify the failure path.
+4. Merge only when evidence supports the same non-null cause. Different causes stay
+   in separate issues even when subjects match. Different subjects can share a cause.
+5. An unknown tenant or unresolved contradiction goes to a person for investigation;
+   `null` is not a shared cause and is never a reason to merge two unknown reports.
+6. If evidence indicates another failure mode, investigate and extend the model rather
+   than forcing all future reports into these two categories. Recompute counts from
+   the updated, ID-deduplicated data and record the new snapshot date.
+
+The examples below run the supplied cause model. A form and an app report for
+`alder.physio` must stay apart despite identical subjects. `copper.studio` and
+`morrow.tax` form reports also differ. Conversely, app and email for `kettle.books`
+share a cause despite different subjects. Two `unknown.sender` reports do not
+justify merging merely because both lack a tenant match.
+
+<DedupeExplorer />
+
+## Sources, ownership, and verification
+
+- Raw evidence: `src/lib/data/reports-4471.json`, `desk-notes.json`, and every tenant file.
+- Executable classification: `src/lib/kb/causes.ts` and `locales.ts`; intake tags are advisory.
+- Chart semantics: `QueueTimeline.svelte`, which deduplicates IDs and separates receipt from merge dates.
+- Audit ledger: `analysis/report-ledger.csv`; counts and report IDs: `analysis/report-summary.json`.
+- Engineering tracking: [parser issue](https://github.com/maho/mega-s01e03-what-it-shows/issues/1)
+  and [hint issue](https://github.com/maho/mega-s01e03-what-it-shows/issues/2).
+
+The support desk owns ongoing classification and triage. Engineering owns the two
+independent fixes. This page documents the findings; it does not claim either bug
+has been fixed or that the replacement policy has already been rolled out in production.
+Run `npm ci`, `npm test`, then `npm run build` with Node.js 22.18+ or newer to
+recompute the evidence and render the same KB components. The signed rendered copy
+is `build/kb/incidents/4471-review/index.html`.
+
+<RenderStamp {signature} />

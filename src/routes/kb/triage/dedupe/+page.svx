@@ -1,0 +1,44 @@
+---
+layout: runbook
+title: 'Triage: duplicate reports'
+owner: support desk
+status: reviewed replacement guidance
+reviewed: 2026-12-18
+---
+
+<script>
+  import DedupeExplorer from '#lib/kb/DedupeExplorer.svelte';
+  import Callout from '#lib/kb/Callout.svelte';
+</script>
+
+A busy morning brings hundreds of reports about the same thing. We keep one ticket per issue
+and merge every duplicate into it, so engineering sees one thread with a count.
+
+## The rule
+
+A report is a duplicate only when the evidence supports the **same non-null cause**.
+This replaces the subject-only guidance from
+[decision 0001](/kb/decisions/0001-dedupe-by-subject), retained unchanged as history.
+See [replacement decision 0002](/kb/decisions/0002-dedupe-by-cause) and the
+[review of #4471](/kb/incidents/4471-review). Live desk adoption still needs confirmation.
+
+1. Read the body and look up the tenant's configured locale and booking form.
+2. Identify the channel and compare supported causes, not browser locale or intake tags.
+3. Same supported cause: merge and count each unique report ID once.
+4. Different causes: keep separate, even if subject lines match.
+5. Unknown tenant or unresolved cause: investigate; two unknown causes are not duplicates.
+
+<Callout>
+Matching subjects is only a search aid. Matching causes decides whether to merge.
+For date reports in this export, use the tenant-aware cause model; do not assume it
+classifies every future product problem.
+</Callout>
+
+## Try it
+
+<DedupeExplorer />
+
+## When you are unsure
+
+Do not merge by default. Keep the report visible for a person to investigate,
+preserve its evidence, and extend the cause model only when justified.
