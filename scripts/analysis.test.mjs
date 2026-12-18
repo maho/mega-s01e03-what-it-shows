@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { raw, reports, summary, tenantOf } from './analysis.mjs';
 import { causeOf, dayFirst, sameCause, uniqueById } from '../src/lib/kb/causes.ts';
 import { deskRef } from '../src/lib/kb/desk-ref.ts';
+import fs from 'node:fs';
 
 test('overlapping export pages count once per id', () => {
   assert.equal(raw.length, 427);
@@ -49,4 +50,12 @@ test('weekly received and merged totals conserve all reports', () => {
 test('rendered desk reference derives from the signature', () => {
   assert.equal(deskRef(' maho · OpenCode / GPT-6.1 Sol · S01E03 '), deskRef('maho · OpenCode / GPT-6.1 Sol · S01E03'));
   assert.match(deskRef('maho · OpenCode / GPT-6.1 Sol · S01E03'), /^DR-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}$/);
+});
+
+test('later engineering update preserves distinct closure reasons', () => {
+  const update = JSON.parse(fs.readFileSync(new URL('../src/lib/data/engineering-update.json', import.meta.url)));
+  assert.equal(update.closedOn, '2026-10-05');
+  assert.equal(update.outcomes.parser.githubStateReason, 'completed');
+  assert.equal(update.outcomes.hint.githubStateReason, 'not_planned');
+  assert.equal(update.outcomes.hint.resolution, "won't fix");
 });

@@ -18,7 +18,12 @@ promoted to a proven third root cause.
 
 The historical accepted decision 0001 is unchanged. The current triage document is
 corrected, while decision 0002 explicitly does not claim live desk acceptance or rollout.
-This is a review of the **2026-10-04 data snapshot**, not evidence of deployed bug fixes.
+This is a review of the **2026-10-04 data snapshot**. A later engineering update on
+the course page reports #4471 closed on **2026-10-05**: parser **fixed** with
+`fix(dates): parse dd/mm for eu locales`; hint **won't fix** because the booking-v3
+form was retired. Issue #1 is closed as completed; issue #2 as not planned.
+The source is preserved in `src/lib/data/engineering-update.json`. These are reported
+engineering outcomes, not a claim that we independently tested production changes.
 
 ### Reproduce
 

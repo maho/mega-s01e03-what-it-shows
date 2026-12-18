@@ -1,6 +1,7 @@
 <script lang="ts">
   import raw from '#lib/data/reports-4471.json';
   import notes from '#lib/data/desk-notes.json';
+  import update from '#lib/data/engineering-update.json';
   import { groupByCause, readAs, uniqueById, type Report } from '#lib/kb/causes';
   import { tenantOf } from '#lib/kb/locales';
 
@@ -22,7 +23,7 @@
 </p>
 
 <table>
-  <thead><tr><th>Cause</th><th>Reports</th><th>Tenants</th><th>Received</th><th>Separate engineering ticket</th></tr></thead>
+  <thead><tr><th>Cause</th><th>Reports</th><th>Tenants</th><th>Received</th><th>Separate engineering ticket</th><th>Outcome</th></tr></thead>
   <tbody>
     {#each groups as g (g.cause)}
       <tr>
@@ -31,6 +32,7 @@
         <td>{g.tenants}</td>
         <td>{g.firstSeen} → {g.lastSeen}</td>
         <td><a href={`https://github.com/maho/mega-s01e03-what-it-shows/issues/${g.cause === 'parser' ? 1 : 2}`}>{g.cause === 'parser' ? 'Locale-aware parser' : 'Locale-correct booking-v3 hint'}</a></td>
+        <td>{g.cause === 'unplaced' ? 'investigate' : `${update.outcomes[g.cause].resolution}: ${update.outcomes[g.cause].detail}`}</td>
       </tr>
     {/each}
   </tbody>

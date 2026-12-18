@@ -2,7 +2,7 @@
 layout: runbook
 title: '#4471 reviewed · two date bugs, not one'
 owner: maho with OpenCode
-status: reviewed
+status: closed with distinct resolutions
 reviewed: 2026-12-18
 signature: 'maho · OpenCode / GPT-6.1 Sol · S01E03'
 ---
@@ -13,18 +13,23 @@ signature: 'maho · OpenCode / GPT-6.1 Sol · S01E03'
   import DedupeExplorer from '#lib/kb/DedupeExplorer.svelte';
   import Callout from '#lib/kb/Callout.svelte';
   import RenderStamp from '#lib/kb/RenderStamp.svelte';
+  import EngineeringUpdate from '#lib/kb/EngineeringUpdate.svelte';
 </script>
 
 <Callout>
-The original ticket's “one issue, one fix” conclusion is wrong. Keep two engineering
-tickets: the shared month-first parser and booking-v3's misleading date-format hint.
-Fixing the parser does not fix the form hint.
+The original ticket's “one issue, one fix” conclusion is wrong. Track the shared
+month-first parser and booking-v3's misleading hint separately. The later engineering
+update closes the parser as fixed and the hint as won't fix because the form was retired.
 </Callout>
 
 This review uses the desk's export dated **2026-10-04**, not a live production feed.
 The original [incident page](/kb/incidents/4471) is retained as a historical claim;
 its recent review date does not make its explanation correct. The data-backed views below
 take precedence over that prose. Counts describe this snapshot, not reports received later.
+
+## Latest disposition: closed is not the same as fixed
+
+<EngineeringUpdate />
 
 ## What the evidence shows
 
@@ -101,8 +106,9 @@ justify merging merely because both lack a tenant match.
   and [hint issue](https://github.com/maho/mega-s01e03-what-it-shows/issues/2).
 
 The support desk owns ongoing classification and triage. Engineering owns the two
-independent fixes. This page documents the findings; it does not claim either bug
-has been fixed or that the replacement policy has already been rolled out in production.
+independent dispositions. The engineering update reports the parser fixed and the
+hint won't fix; we did not independently test the deployed parser. The export does
+not show whether the replacement triage policy was rolled out in production.
 Run `npm ci`, `npm test`, then `npm run build` with Node.js 22.18+ or newer to
 recompute the evidence and render the same KB components. The signed rendered copy
 is `build/kb/incidents/4471-review/index.html`.

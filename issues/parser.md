@@ -1,4 +1,15 @@
-## Problem
+## Latest disposition — closed as completed
+
+The engineering update on https://hq.mega.dev/challenges/what-it-shows reports
+**#4471 closed 2026-10-05**, with parser **fixed**:
+`fix(dates): parse dd/mm for eu locales`.
+
+Closing this issue as **completed** based on that source. This is not an assertion
+that we independently tested the deployed fix, and the historical reproduction
+and acceptance checklist below remain the original engineering contract.
+The separate hint issue #2 is **not planned**, not fixed: booking-v3 was retired.
+
+## Original problem and evidence
 
 The shared date parser always reads month first, even when a tenant writes dates
 day first. Day and month can swap between the intended booking and its invitation.

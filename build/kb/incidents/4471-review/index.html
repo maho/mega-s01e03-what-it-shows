@@ -9,11 +9,11 @@
 		<link href="../../../_app/immutable/chunks/DQF-uZx4.js" rel="modulepreload">
 		<link href="../../../_app/immutable/chunks/0uVQ6xq9.js" rel="modulepreload">
 		<link href="../../../_app/immutable/chunks/BR-9DVOg.js" rel="modulepreload">
-		<link href="../../../_app/immutable/entry/app.CdDUsOSi.js" rel="modulepreload">
+		<link href="../../../_app/immutable/entry/app.BN1xsXcB.js" rel="modulepreload">
 		<link href="../../../_app/immutable/nodes/0.Bic8dJdl.js" rel="modulepreload">
 		<link href="../../../_app/immutable/chunks/P3Pd_6ND.js" rel="modulepreload">
-		<link href="../../../_app/immutable/nodes/6.DynMoCNV.js" rel="modulepreload">
-		<link href="../../../_app/immutable/chunks/BBu2snBl.js" rel="modulepreload">
+		<link href="../../../_app/immutable/nodes/6.D0JOIWyX.js" rel="modulepreload">
+		<link href="../../../_app/immutable/chunks/BUBHoeik.js" rel="modulepreload">
 		<link href="../../../_app/immutable/chunks/CM_EBTP7.js" rel="modulepreload">
 		<link href="../../../_app/immutable/chunks/D5khUOYx.js" rel="modulepreload">
 		<link href="../../../_app/immutable/chunks/CMCUj_6k.js" rel="modulepreload">
@@ -27,12 +27,16 @@
 		<link href="../../../_app/immutable/assets/RenderStamp.WePi3wDe.css" rel="stylesheet">
   </head>
   <body data-sveltekit-preload-data="hover">
-    <div style="display: contents"><!--[--><!--[--><!--[0--><!--[--><!--[--><!--[-1--><!--[--><div class="kb svelte-e2jw2j"><header><a class="crumb svelte-e2jw2j" href="/kb">support desk · kb</a> <h1 class="svelte-e2jw2j">#4471 reviewed · two date bugs, not one</h1> <p class="meta svelte-e2jw2j"><span>owner <b>maho with OpenCode</b></span> <span class="status reviewed svelte-e2jw2j">reviewed</span> <span class="svelte-e2jw2j">reviewed 2026-12-18 · 0 days ago</span></p></header> <!--[-1--><!--]--> <main><aside class="note svelte-17bri61"><!---->The original ticket's “one issue, one fix” conclusion is wrong. Keep two engineering
-tickets: the shared month-first parser and booking-v3's misleading date-format hint.
-Fixing the parser does not fix the form hint.<!----></aside><!----> <p>This review uses the desk’s export dated <strong>2026-10-04</strong>, not a live production feed.
+    <div style="display: contents"><!--[--><!--[--><!--[0--><!--[--><!--[--><!--[-1--><!--[--><div class="kb svelte-e2jw2j"><header><a class="crumb svelte-e2jw2j" href="/kb">support desk · kb</a> <h1 class="svelte-e2jw2j">#4471 reviewed · two date bugs, not one</h1> <p class="meta svelte-e2jw2j"><span>owner <b>maho with OpenCode</b></span> <span class="status closed with distinct resolutions svelte-e2jw2j">closed with distinct resolutions</span> <span class="svelte-e2jw2j">reviewed 2026-12-18 · 0 days ago</span></p></header> <!--[-1--><!--]--> <main><aside class="note svelte-17bri61"><!---->The original ticket's “one issue, one fix” conclusion is wrong. Track the shared
+month-first parser and booking-v3's misleading hint separately. The later engineering
+update closes the parser as fixed and the hint as won't fix because the form was retired.<!----></aside><!----> <p>This review uses the desk’s export dated <strong>2026-10-04</strong>, not a live production feed.
 The original <a href="/kb/incidents/4471">incident page</a> is retained as a historical claim;
 its recent review date does not make its explanation correct. The data-backed views below
-take precedence over that prose. Counts describe this snapshot, not reports received later.</p> <h2>What the evidence shows</h2> <p>Snapshot through <strong>2026-10-04</strong>: <strong>427</strong> exported rows, <strong>15</strong> repeated IDs, <strong>412</strong> unique reports, <strong>2</strong> causes. Count one report per ID, not one per export row.</p> <table><thead><tr><th>Cause</th><th>Reports</th><th>Tenants</th><th>Received</th><th>Separate engineering ticket</th></tr></thead><tbody><!--[--><tr><td><code>parser</code></td><td>379</td><td>11</td><td>2026-04-01 → 2026-10-04</td><td><a href="https://github.com/maho/mega-s01e03-what-it-shows/issues/1">Locale-aware parser</a></td></tr><tr><td><code>hint</code></td><td>33</td><td>3</td><td>2026-04-17 → 2026-09-22</td><td><a href="https://github.com/maho/mega-s01e03-what-it-shows/issues/2">Locale-correct booking-v3 hint</a></td></tr><!--]--></tbody></table> <h3>Intake is not the cause</h3> <p><strong>38</strong> reports disagree with their intake tags. Tenant locale and booking-form
+take precedence over that prose. Counts describe this snapshot, not reports received later.</p> <h2>Latest disposition: closed is not the same as fixed</h2> <p>The course's <a href="https://hq.mega.dev/challenges/what-it-shows">engineering update</a> reports <strong>#4471 closed on 2026-10-05</strong>.
+  This is later lifecycle evidence, separate from the 2026-10-04 report snapshot.</p> <ul><li><strong>Parser — fixed:</strong> <code>fix(dates): parse dd/mm for eu locales</code>. Close its GitHub issue as completed.</li> <li><strong>Hint — won't fix:</strong> booking-v3 form retired. Close its GitHub issue as not planned, not as fixed.</li></ul> <p>These are the engineering dispositions reported by the course, not claims that we ran
+  production regression tests. Retiring the form is not a corrected hint. The source
+  gives a change title but no commit hash or deployment proof. Historical report counts
+  stay unchanged; distinguish resolution from severity, count, and whether a fix shipped.</p><!----> <h2>What the evidence shows</h2> <p>Snapshot through <strong>2026-10-04</strong>: <strong>427</strong> exported rows, <strong>15</strong> repeated IDs, <strong>412</strong> unique reports, <strong>2</strong> causes. Count one report per ID, not one per export row.</p> <table><thead><tr><th>Cause</th><th>Reports</th><th>Tenants</th><th>Received</th><th>Separate engineering ticket</th><th>Outcome</th></tr></thead><tbody><!--[--><tr><td><code>parser</code></td><td>379</td><td>11</td><td>2026-04-01 → 2026-10-04</td><td><a href="https://github.com/maho/mega-s01e03-what-it-shows/issues/1">Locale-aware parser</a></td><td>fixed: fix(dates): parse dd/mm for eu locales</td></tr><tr><td><code>hint</code></td><td>33</td><td>3</td><td>2026-04-17 → 2026-09-22</td><td><a href="https://github.com/maho/mega-s01e03-what-it-shows/issues/2">Locale-correct booking-v3 hint</a></td><td>won't fix: booking-v3 form retired</td></tr><!--]--></tbody></table> <h3>Intake is not the cause</h3> <p><strong>38</strong> reports disagree with their intake tags. Tenant locale and booking-form
   version decide the filed cause; the reporter's browser locale and <code>meta.intakeTag</code> do not.</p> <table><thead><tr><th>Tenant-derived cause</th><th>Tagged parser</th><th>Tagged hint</th></tr></thead><tbody><!--[--><tr><td>parser</td><td>356</td><td>23</td></tr><tr><td>hint</td><td>15</td><td>18</td></tr><!--]--></tbody></table> <!--[--><!--[0--><p><strong>5</strong> reports describe a one-day move:
       R-41202, R-41209, R-41236, R-41344, R-41620. The supplied model files them under <code>parser</code> by tenant.
       Preserve their wording and investigate the discrepancy before asserting a timezone bug;
@@ -60,24 +64,25 @@ in separate issues even when subjects match. Different subjects can share a caus
 than forcing all future reports into these two categories. Recompute counts from
 the updated, ID-deduplicated data and record the new snapshot date.</li></ol> <p>The examples below run the supplied cause model. A form and an app report for <code>alder.physio</code> must stay apart despite identical subjects. <code>copper.studio</code> and <code>morrow.tax</code> form reports also differ. Conversely, app and email for <code>kettle.books</code> share a cause despite different subjects. Two <code>unknown.sender</code> reports do not
 justify merging merely because both lack a tenant match.</p> <div class="try svelte-gq0h2h"><!--[--><fieldset class="svelte-gq0h2h"><legend>report A</legend> <select aria-label="tenant"><!--[--><option selected="">alder.physio</option><option>copper.studio</option><option>harbour.dental</option><option>kettle.books</option><option>lantern.row</option><option>long.table</option><option>morrow.tax</option><option>nine.lanterns</option><option>pale.harbour</option><option>ridge.clinic</option><option>stone.and.sons</option><!--]--></select> <select aria-label="channel"><!--[--><option>app</option><option>email</option><option selected="">form</option><!--]--></select> <input value="Booking on the wrong date" aria-label="subject"/> <code>hint</code></fieldset><fieldset class="svelte-gq0h2h"><legend>report B</legend> <select aria-label="tenant"><!--[--><option>alder.physio</option><option>copper.studio</option><option>harbour.dental</option><option selected="">kettle.books</option><option>lantern.row</option><option>long.table</option><option>morrow.tax</option><option>nine.lanterns</option><option>pale.harbour</option><option>ridge.clinic</option><option>stone.and.sons</option><!--]--></select> <select aria-label="channel"><!--[--><option>app</option><option>email</option><option selected="">form</option><!--]--></select> <input value="Booking on the wrong date" aria-label="subject"/> <code>parser</code></fieldset><!--]--> <p class="verdict svelte-gq0h2h">different causes — keep apart</p></div> <table><thead><tr><th>case</th><th>same subject</th><th>same cause</th></tr></thead><tbody><!--[--><tr><td>app vs email, same tenant</td><td>no</td><td class="svelte-gq0h2h dup">yes</td></tr><tr><td>same subject, same tenant, different channel</td><td>yes</td><td class="svelte-gq0h2h">no</td></tr><tr><td>same subject, same channel, different tenant</td><td>yes</td><td class="svelte-gq0h2h">no</td></tr><tr><td>different subject, same way in</td><td>no</td><td class="svelte-gq0h2h dup">yes</td></tr><tr><td>no tenant on file</td><td>yes</td><td class="svelte-gq0h2h">no</td></tr><!--]--></tbody></table><!----> <h2>Sources, ownership, and verification</h2> <ul><li>Raw evidence: <code>src/lib/data/reports-4471.json</code>, <code>desk-notes.json</code>, and every tenant file.</li> <li>Executable classification: <code>src/lib/kb/causes.ts</code> and <code>locales.ts</code>; intake tags are advisory.</li> <li>Chart semantics: <code>QueueTimeline.svelte</code>, which deduplicates IDs and separates receipt from merge dates.</li> <li>Audit ledger: <code>analysis/report-ledger.csv</code>; counts and report IDs: <code>analysis/report-summary.json</code>.</li> <li>Engineering tracking: <a href="https://github.com/maho/mega-s01e03-what-it-shows/issues/1" rel="nofollow">parser issue</a> and <a href="https://github.com/maho/mega-s01e03-what-it-shows/issues/2" rel="nofollow">hint issue</a>.</li></ul> <p>The support desk owns ongoing classification and triage. Engineering owns the two
-independent fixes. This page documents the findings; it does not claim either bug
-has been fixed or that the replacement policy has already been rolled out in production.
+independent dispositions. The engineering update reports the parser fixed and the
+hint won’t fix; we did not independently test the deployed parser. The export does
+not show whether the replacement triage policy was rolled out in production.
 Run <code>npm ci</code>, <code>npm test</code>, then <code>npm run build</code> with Node.js 22.18+ or newer to
 recompute the evidence and render the same KB components. The signed rendered copy
 is <code>build/kb/incidents/4471-review/index.html</code>.</p> <!--[0--><p class="stamp svelte-1280m42">desk ref <b class="svelte-1280m42">DR-5FKF-QDXK</b></p><!--]--><!----><!----></main> <footer class="svelte-e2jw2j">Pages are written by people. Tables and charts are built from data at render time.</footer></div><!--]--><!--]--><!--]--><!----><!--]--><!--]--><!--]--><!----> <!--[-1--><!--]--><!--]-->
 			
 			<script>
 				{
-					__sveltekit_qakemv = {
+					__sveltekit_1ioh710 = {
 						base: new URL("../../..", location).pathname.slice(0, -1),
-						version: "1797591529018"
+						version: "1797591723673"
 					};
 
 					const element = document.currentScript.parentElement;
 
 					import("../../../_app/immutable/entry/start.COjonhkj.js").then(async (kit) => {
-						kit.init(__sveltekit_qakemv);
-						const app = await import("../../../_app/immutable/entry/app.CdDUsOSi.js");
+						kit.init(__sveltekit_1ioh710);
+						const app = await import("../../../_app/immutable/entry/app.BN1xsXcB.js");
 						kit.start(app, element, {
 							node_ids: [0, 6],
 							data: [null,null],

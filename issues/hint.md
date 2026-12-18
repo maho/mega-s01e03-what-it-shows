@@ -1,4 +1,15 @@
-## Problem
+## Latest disposition — closed as not planned
+
+The engineering update on https://hq.mega.dev/challenges/what-it-shows reports
+**#4471 closed 2026-10-05**, with hint **won't fix**:
+**booking-v3 form retired**.
+
+Closing this issue as **not planned**, not completed. The misleading hint was not
+reported as corrected; retirement removed this form from use. Historical report
+counts and the original reproduction and acceptance checklist remain evidence,
+not a claim that the hint was fixed. The separate parser issue #1 is completed.
+
+## Original problem and evidence
 
 Booking-v3 displays `MM/DD/YYYY` below the date field, but the form interprets
 input using a day-first tenant's locale. Following the visible hint can therefore
