@@ -4,7 +4,7 @@ title: '0002 · Merge by supported cause, not subject'
 owner: maho with OpenCode
 status: proposed replacement
 reviewed: 2026-12-18
-signature: 'maho · OpenCode / GPT-6.1 Sol · S01E03'
+signature: 'v1.eyJzdWIiOiIzNTkwIiwiYXVkIjoiY2hhbGxlbmdlOndoYXQtaXQtc2hvd3MiLCJpYXQiOjE3OTc1OTE3NTUsImV4cCI6MTc5NzY3ODE1NX0.tvRu3ERHEZIZqqAQQ3jUustcHV-YnfqUBrg2FA6CcpA'
 ---
 
 <script>

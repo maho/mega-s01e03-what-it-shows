@@ -66,4 +66,4 @@ share subjects yet differ. Keep these causes apart. Read the body and look up
 the configured tenant; unknown causes need investigation, not automatic merging.
 
 Signed review: `src/routes/kb/incidents/4471-review/+page.svx`.
-Rendered review: `build/kb/incidents/4471-review/index.html` (desk ref DR-5FKF-QDXK).
+Rendered review: `build/kb/incidents/4471-review/index.html` (desk ref DR-70DV-KNKT).

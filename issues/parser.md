@@ -73,4 +73,4 @@ does not mean fixed. Merge future reports only after establishing the same
 supported cause, not merely a matching subject.
 
 Signed review: `src/routes/kb/incidents/4471-review/+page.svx`.
-Rendered review: `build/kb/incidents/4471-review/index.html` (desk ref DR-5FKF-QDXK).
+Rendered review: `build/kb/incidents/4471-review/index.html` (desk ref DR-70DV-KNKT).

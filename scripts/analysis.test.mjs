@@ -48,8 +48,11 @@ test('weekly received and merged totals conserve all reports', () => {
 });
 
 test('rendered desk reference derives from the signature', () => {
-  assert.equal(deskRef(' maho · OpenCode / GPT-6.1 Sol · S01E03 '), deskRef('maho · OpenCode / GPT-6.1 Sol · S01E03'));
-  assert.match(deskRef('maho · OpenCode / GPT-6.1 Sol · S01E03'), /^DR-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}$/);
+  const page = fs.readFileSync(new URL('../src/routes/kb/incidents/4471-review/+page.svx', import.meta.url), 'utf8');
+  const signature = page.match(/^signature: '([^']+)'$/m)[1];
+  assert.ok(signature.startsWith('v1.'), 'Use the course-issued signature, not an author label');
+  assert.equal(deskRef(' ' + signature + ' '), deskRef(signature));
+  assert.match(deskRef(signature), /^DR-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}$/);
 });
 
 test('later engineering update preserves distinct closure reasons', () => {
